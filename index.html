@@ -890,7 +890,7 @@
 
         .footer-grid {
             display: grid;
-            grid-template-columns: minmax(0, 1.1fr) minmax(220px, 0.7fr) minmax(220px, 0.7fr);
+            grid-template-columns: minmax(0, 1fr) minmax(260px, 0.48fr);
             gap: 22px;
             align-items: start;
         }
@@ -909,6 +909,96 @@
             display: grid;
             gap: 8px;
             list-style: none;
+        }
+
+        .footer-section {
+            margin-top: 24px;
+            padding-top: 22px;
+            border-top: 1px solid var(--line);
+        }
+
+        .footer-section-head {
+            display: flex;
+            justify-content: space-between;
+            gap: 18px;
+            align-items: flex-end;
+            margin-bottom: 14px;
+        }
+
+        .footer-section-head p {
+            max-width: 560px;
+            font-size: 14px;
+        }
+
+        .glossary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 10px;
+        }
+
+        .glossary-item {
+            min-height: 72px;
+            padding: 11px 12px;
+            background: rgba(255, 246, 223, 0.05);
+            border: 1px solid rgba(255, 190, 84, 0.12);
+            border-radius: 8px;
+        }
+
+        .glossary-item strong {
+            display: block;
+            color: var(--ink);
+            font-size: 14px;
+            line-height: 1.25;
+            overflow-wrap: anywhere;
+        }
+
+        .glossary-item span {
+            display: block;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.35;
+            margin-top: 5px;
+        }
+
+        .source-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 10px;
+        }
+
+        .source-link {
+            display: block;
+            min-height: 96px;
+            padding: 13px;
+            color: var(--ink);
+            text-decoration: none;
+            background: rgba(255, 246, 223, 0.05);
+            border: 1px solid rgba(255, 190, 84, 0.12);
+            border-radius: 8px;
+            transition: transform 0.2s, border-color 0.2s, background 0.2s;
+        }
+
+        .source-link:hover {
+            transform: translateY(-2px);
+            background: rgba(255, 178, 26, 0.1);
+            border-color: rgba(255, 178, 26, 0.34);
+        }
+
+        .source-link strong {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 7px;
+        }
+
+        .source-link strong i {
+            color: var(--gold);
+        }
+
+        .source-link span {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.45;
         }
 
         .footer-bottom {
@@ -1009,7 +1099,8 @@
             }
 
             .section-head,
-            .workspace-head {
+            .workspace-head,
+            .footer-section-head {
                 align-items: flex-start;
                 flex-direction: column;
             }
@@ -1065,6 +1156,82 @@
             telegramUrl: 'https://t.me/sabisssab',
             email: 'sabina.islueva@inbox.ru'
         };
+
+        const GLOSSARY = [
+            ['variable', 'переменная'],
+            ['syntax', 'синтаксис'],
+            ['error', 'ошибка'],
+            ['bug', 'ошибка в коде'],
+            ['code', 'код'],
+            ['comment', 'комментарий'],
+            ['function', 'функция'],
+            ['declaration', 'объявление'],
+            ['keyword', 'ключевое слово'],
+            ['API', 'API'],
+            ['request', 'запрос'],
+            ['call', 'вызов'],
+            ['argument', 'аргумент'],
+            ['return', 'вернуть'],
+            ['validate', 'проверять'],
+            ['save', 'сохранять'],
+            ['send', 'отправлять'],
+            ['remove', 'удалять'],
+            ['write', 'написать'],
+            ['run', 'запустить'],
+            ['debug', 'отлаживать'],
+            ['Variables and numbers', 'Переменные и числа'],
+            ['Functions and actions', 'Функции и действия'],
+            ['Comments and clarity', 'Комментарии и понятность'],
+            ['API requests', 'API-запросы'],
+            ['Start lesson', 'Начать урок'],
+            ['Fix the bugs', 'Исправить ошибки'],
+            ['Select how to fix', 'Выберите, как исправить'],
+            ['Run Debug', 'Запустить отладку'],
+            ['Progress', 'Прогресс'],
+            ['remaining', 'осталось'],
+            ['wrong', 'неправильный'],
+            ['mixed comment', 'смешанный комментарий'],
+            ['short English comment', 'короткий комментарий на английском'],
+            ['caps', 'заглавные буквы'],
+            ['vague', 'неясный'],
+            ['later', 'позже'],
+            ['stuff', 'что-то'],
+            ['before saving', 'перед сохранением'],
+            ['repair', 'исправить'],
+            ['practice', 'практиковать'],
+            ['common action words', 'частотные глаголы-действия'],
+            ['understandable', 'понятный'],
+            ['international team', 'международная команда'],
+            ['meaning', 'значение'],
+            ['context', 'контекст'],
+            ['documentation', 'документация'],
+            ['learn vocabulary', 'учить лексику'],
+            ['getGreeting', 'получить приветствие'],
+            ['name', 'имя'],
+            ['Hello', 'Привет'],
+            ['TODO', 'Сделать (пометка)'],
+            ['saveUser', 'сохранить пользователя'],
+            ['sendToApi', 'отправить в API'],
+            ['look', 'смотреть'],
+            ['fix', 'исправлять'],
+            ['leave', 'оставлять'],
+            ['use', 'использовать'],
+            ['check', 'проверять'],
+            ['understand', 'понимать'],
+            ['discuss', 'обсуждать'],
+            ['read', 'читать'],
+            ['help', 'помогать']
+        ];
+
+        const SOURCES = [
+            ['MDN HTML', 'https://developer.mozilla.org/en-US/docs/Web/HTML', 'базовая справка по HTML и структуре страниц'],
+            ['MDN CSS Reference', 'https://developer.mozilla.org/en-US/docs/Web/CSS/Reference', 'справочник по CSS-свойствам и синтаксису'],
+            ['MDN JavaScript Reference', 'https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference', 'справочник по JavaScript и стандартным объектам'],
+            ['web.dev Learn', 'https://web.dev/learn', 'практические курсы Google по HTML, CSS и JavaScript'],
+            ['The Modern JavaScript Tutorial', 'https://javascript.info/', 'подробный учебник по современному JavaScript'],
+            ['Eloquent JavaScript', 'https://eloquentjavascript.net/', 'онлайн-книга по JavaScript и программированию'],
+            ['HTML Living Standard', 'https://html.spec.whatwg.org/multipage/', 'актуальная спецификация HTML']
+        ];
 
         const LESSONS = [
             {
@@ -1289,18 +1456,44 @@ function saveUser(email) {
                             <p>Мини-курс для тех, кто хочет читать код, понимать документацию и увереннее говорить на английском языке разработчиков.</p>
                         </div>
                         <div>
-                            <h3>Уроки</h3>
-                            <ul>
-                                ${LESSONS.map((lesson) => `<li><a href="#/lesson/${lesson.id}">${lesson.level}: ${lesson.title}</a></li>`).join('')}
-                            </ul>
-                        </div>
-                        <div>
                             <h3>Контакты</h3>
                             <div class="contact-box" style="margin-top:0;padding-top:0;border-top:0;">
                                 ${contactLinks()}
                             </div>
                         </div>
                     </div>
+                    <section class="footer-section">
+                        <div class="footer-section-head">
+                            <div>
+                                <h3>Глоссарий</h3>
+                                <p>Ключевые слова и фразы из уроков, которые помогают читать код, понимать ошибки и ориентироваться в документации.</p>
+                            </div>
+                        </div>
+                        <div class="glossary-grid">
+                            ${GLOSSARY.map(([term, translation]) => `
+                                <div class="glossary-item">
+                                    <strong>${term}</strong>
+                                    <span>${translation}</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </section>
+                    <section class="footer-section">
+                        <div class="footer-section-head">
+                            <div>
+                                <h3>Источники</h3>
+                                <p>Подборка базовых справочников и учебников по HTML, CSS, JavaScript и веб-разработке.</p>
+                            </div>
+                        </div>
+                        <div class="source-grid">
+                            ${SOURCES.map(([title, url, description]) => `
+                                <a class="source-link" href="${url}" target="_blank" rel="noopener">
+                                    <strong><i class="fas fa-book-open"></i>${title}</strong>
+                                    <span>${description}</span>
+                                </a>
+                            `).join('')}
+                        </div>
+                    </section>
                     <div class="footer-bottom">
                         <span>english learning with code - warm debug practice</span>
                         <span>Telegram ${CONTACTS.telegram} / ${CONTACTS.email}</span>
